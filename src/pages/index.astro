@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostList from '../components/PostList.astro';
+import site from '../data/site.json';
+import cv from '../data/cv.json';
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order || Number(b.data.year) - Number(a.data.year))
+  .slice(0, 3);
+const posts = (await getCollection('posts', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+const current = cv.experience[0];
+---
+<Base seed="home">
+  <section class="hero wrap">
+    <p class="eyebrow fade" style="--d:0">{site.name} · {site.role}{site.location && ` · ${site.location}`}</p>
+    <h1 class="fade" style="--d:1">{site.tagline}</h1>
+    <div class="facts fade" style="--d:2">
+      {current && <p><span class="dot"></span>Currently <strong>{current.role}</strong> at <strong>{current.org}</strong></p>}
+      <p class="now"><span class="label">Now</span>{site.now}</p>
+    </div>
+    <div class="cta fade" style="--d:3">
+      <a class="btn primary" href="/projects/">See my work →</a>
+      <a class="btn" href="/cv/">Read CV</a>
+      <button class="btn ghost" data-open-palette>Search <kbd>⌘K</kbd></button>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head"><h2>Selected projects</h2><a href="/projects/">All projects →</a></div>
+    <div class="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
+  </section>
+
+  <section class="wrap split">
+    <div>
+      <div class="section-head"><h2>Recent writing</h2><a href="/writing/">Archive →</a></div>
+      <PostList posts={posts} />
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding-top: clamp(3rem, 10vw, 7.5rem); padding-bottom: 1rem; }
+  .hero h1 { max-width: 21ch; font-size: clamp(2.2rem, 1.5rem + 3vw, 4rem); font-weight: 480; letter-spacing: -0.025em; line-height: 1.05; margin: 1rem 0 1.8rem; font-variation-settings: 'opsz' 60; text-wrap: balance; }
+  .facts { display: flex; flex-direction: column; gap: 0.5rem; color: var(--ink-2); font-size: 1rem; }
+  .facts p { margin: 0; }
+  .facts .dot, .facts .label { display: inline-block; margin-right: 0.55rem; vertical-align: middle; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #3fa66b; box-shadow: 0 0 0 4px #3fa66b26; flex: none; }
+  .label { font: 500 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.45rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+  .cta { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 2.2rem; }
+  .ghost { border-color: transparent; color: var(--muted); }
+  @media (hover: none) { .ghost { display: none; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+  .fade { opacity: 0; transform: translateY(8px); animation: in .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--d) * 90ms); }
+  @keyframes in { to { opacity: 1; transform: none; } }
+</style>

@@ -1,0 +1,82 @@
+{
+  "summary": "Founder and product engineer. I design and build products end to end — from the idea and the maths to the interface people use every day.",
+  "experience": [
+    {
+      "role": "Founder",
+      "org": "identhabits",
+      "start": "2026",
+      "end": "Present",
+      "location": "",
+      "points": [
+        "Designed and built a habit tracker with an in-session bot that learns from users' habits to generate personal insights.",
+        "Add a metric here (users, retention, launch milestone)."
+      ]
+    },
+    {
+      "role": "Founder",
+      "org": "PaperType",
+      "start": "2026",
+      "end": "Present",
+      "location": "",
+      "points": [
+        "Built and demoed PaperType — add what it does and one result."
+      ]
+    },
+    {
+      "role": "Previous role",
+      "org": "Company",
+      "start": "20XX",
+      "end": "20XX",
+      "location": "",
+      "points": [
+        "Replace with earlier experience, or delete this entry in the admin."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc Mathematics & Computer Science",
+      "school": "University Name",
+      "start": "2020",
+      "end": "2024",
+      "note": "First Class Honours. Dissertation on stochastic optimisation."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "TypeScript",
+        "Python",
+        "SQL",
+        "C++"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "React",
+        "Astro",
+        "PostgreSQL",
+        "Docker",
+        "AWS"
+      ]
+    },
+    {
+      "group": "Maths",
+      "items": [
+        "Probability",
+        "Optimisation",
+        "Linear algebra",
+        "Statistics"
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "Best Hackathon Project",
+      "org": "Some Hackathon",
+      "year": "2023"
+    }
+  ]
+}
