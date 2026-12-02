@@ -1,0 +1,20 @@
+{
+  "name": "Aman",
+  "role": "Builder · product engineer",
+  "tagline": "I build products that learn from how people live — and write about the maths of uncertainty.",
+  "location": "",
+  "now": "Building identhabits and PaperType, and setting up this site.",
+  "email": "hello@amancertain.com",
+  "about": "I'm Aman. I build software that turns messy, uncertain real-life behaviour into something useful — most recently identhabits, a habit tracker with an in-session bot that learns from your habits, and PaperType.\n\nThis site is where I keep my projects, my CV and my notes. The name is a small joke: most of what's interesting lives somewhere between certain and uncertain.",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/githubamanc"
+    },
+    {
+      "label": "identhabits",
+      "url": "https://identhabits.com"
+    }
+  ],
+  "brand": "amancertain"
+}

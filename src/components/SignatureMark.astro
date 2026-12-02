@@ -1,0 +1,29 @@
+---
+// A Lissajous curve seeded by a string — every page gets its own little glyph.
+import { hash } from '../lib/utils';
+interface Props { seed?: string; size?: number; class?: string; animate?: boolean }
+const { seed = 'home', size = 28, class: cls = '', animate = true } = Astro.props;
+
+const h = hash(seed);
+const pairs = [[1, 2], [2, 3], [3, 4], [3, 5], [4, 5], [1, 3], [5, 6], [2, 5]];
+const [a, b] = pairs[h % pairs.length];
+const delta = ((h >> 8) % 8) * (Math.PI / 8) + Math.PI / 16;
+const N = 360;
+const pts: string[] = [];
+for (let i = 0; i <= N; i++) {
+  const t = (i / N) * Math.PI * 2;
+  const x = 50 + 42 * Math.sin(a * t + delta);
+  const y = 50 + 42 * Math.sin(b * t);
+  pts.push(`${x.toFixed(2)},${y.toFixed(2)}`);
+}
+const d = `M${pts.join('L')}Z`;
+---
+<svg class:list={['mark', cls, { animate }]} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+  <path d={d} pathLength="1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+</svg>
+<style>
+  .mark { display: block; overflow: visible; }
+  .mark path { stroke-width: 1.6px; }
+  .mark.animate path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s cubic-bezier(.65,0,.35,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+</style>

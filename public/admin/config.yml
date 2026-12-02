@@ -1,0 +1,128 @@
+# ─────────────────────────────────────────────────────────────
+# Admin (Decap CMS) — edit your site at  https://YOUR-DOMAIN/admin
+# ─────────────────────────────────────────────────────────────
+backend:
+  name: github
+  repo: githubamanc/ac.github.io
+  branch: main
+  # base_url: https://your-oauth-proxy.example.com   # only if NOT hosting on Netlify
+
+# Lets you use the admin locally without GitHub: run `npm run cms` + `npm run dev`
+local_backend: true
+
+site_url: https://amancertain.com
+display_url: https://amancertain.com
+logo_url: /favicon.svg
+media_folder: public/uploads
+public_folder: /uploads
+publish_mode: simple
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: posts
+    label: Writing
+    label_singular: Post
+    description: Notes, essays and maths. Use "∑ Equation" to insert a formula, "Theorem / proof" for boxed results. For inline maths type $x^2$.
+    folder: src/content/posts
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    editor: { preview: false }
+    summary: "{{title}} — {{date | date('YYYY-MM-DD')}}{{draft | ternary(' (draft)', '')}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Short description, widget: text, required: false, hint: "One or two sentences shown in lists and search results." }
+      - { name: date, label: Published, widget: datetime, default: "{{now}}", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: updated, label: Last updated, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: tags, label: Tags, widget: list, required: false, default: [] }
+      - { name: draft, label: Draft (hidden from site), widget: boolean, default: false, required: false }
+      - { name: body, label: Body, widget: markdown, editor_components: [equation, theorem, image, code-block] }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    sortable_fields: [order, year, title]
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: One-line summary, widget: text }
+      - { name: year, label: Year, widget: string }
+      - { name: role, label: Your role, widget: string, required: false }
+      - { name: stack, label: Tech / skills, widget: list, required: false, default: [] }
+      - { name: repo, label: Source code URL, widget: string, required: false }
+      - { name: live, label: Live URL, widget: string, required: false }
+      - { name: cover, label: Cover image, widget: image, required: false }
+      - { name: featured, label: Show on home page, widget: boolean, default: false, required: false }
+      - { name: order, label: Sort order (lower = first), widget: number, default: 100, value_type: int }
+      - { name: body, label: Case study, widget: markdown, editor_components: [equation, theorem, image, code-block] }
+
+  - name: settings
+    label: Profile & CV
+    files:
+      - name: site
+        label: Profile
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: brand, label: Brand / site name, widget: string }
+          - { name: role, label: Role / headline, widget: string }
+          - { name: tagline, label: Home page headline, widget: text }
+          - { name: location, label: Location, widget: string, required: false }
+          - { name: now, label: What I'm doing now, widget: text }
+          - { name: email, label: Email, widget: string }
+          - { name: about, label: About (blank line = new paragraph), widget: text }
+          - name: links
+            label: Links
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+      - name: cv
+        label: CV
+        file: src/data/cv.json
+        fields:
+          - { name: summary, label: Summary, widget: text }
+          - name: experience
+            label: Experience
+            widget: list
+            summary: "{{role}} · {{org}} ({{start}}–{{end}})"
+            fields:
+              - { name: role, label: Role, widget: string }
+              - { name: org, label: Organisation, widget: string }
+              - { name: start, label: Start, widget: string }
+              - { name: end, label: End, widget: string, default: Present }
+              - { name: location, label: Location, widget: string, required: false }
+              - { name: points, label: Highlights, widget: list, field: { name: point, label: Point, widget: string } }
+          - name: education
+            label: Education
+            widget: list
+            summary: "{{degree}} · {{school}}"
+            fields:
+              - { name: degree, label: Degree, widget: string }
+              - { name: school, label: School, widget: string }
+              - { name: start, label: Start, widget: string }
+              - { name: end, label: End, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+          - name: skills
+            label: Skills
+            widget: list
+            summary: "{{group}}"
+            fields:
+              - { name: group, label: Group, widget: string }
+              - { name: items, label: Items, widget: list }
+          - name: awards
+            label: Awards
+            widget: list
+            required: false
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: org, label: Organisation, widget: string }
+              - { name: year, label: Year, widget: string }

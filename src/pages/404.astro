@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import SignatureMark from '../components/SignatureMark.astro';
+---
+<Base title="Not found">
+  <section class="wrap nf">
+    <SignatureMark seed="404" size={120} />
+    <h1>This page diverges.</h1>
+    <p>The limit of this URL does not exist. Try <a href="/">home</a> or press <kbd>⌘K</kbd> to search.</p>
+  </section>
+</Base>
+<style>
+  .nf { text-align: center; padding-top: 6rem; display: flex; flex-direction: column; align-items: center; color: var(--ink-2); }
+  .nf :global(svg) { color: var(--accent); margin-bottom: 2rem; }
+  h1 { color: var(--ink); font-weight: 500; }
+</style>

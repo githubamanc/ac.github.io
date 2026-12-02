@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate } from '../lib/utils';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li>
+      <a href={`/writing/${p.id}/`}>
+        <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+        <span class="title">{p.data.title}</span>
+        {p.data.description && <span class="desc">{p.data.description}</span>}
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .posts { list-style: none; margin: 0; padding: 0; }
+  li + li { border-top: 1px solid var(--rule); }
+  a { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: 1.5rem; row-gap: 0.15rem; padding: 1.05rem 0; text-decoration: none; color: inherit; }
+  time { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); padding-top: 0.3rem; grid-row: span 2; }
+  .title { font-family: var(--serif); font-size: 1.2rem; font-weight: 540; transition: color .15s; }
+  .desc { grid-column: 2; color: var(--ink-2); font-size: 0.92rem; }
+  a:hover .title { color: var(--accent); }
+  @media (max-width: 560px) { a { grid-template-columns: 1fr; } time { grid-row: auto; padding: 0; } .desc { grid-column: 1; } }
+</style>

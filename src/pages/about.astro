@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import SignatureMark from '../components/SignatureMark.astro';
+import site from '../data/site.json';
+const paras = site.about.split(/\n\s*\n/);
+---
+<Base title="About" description={`About ${site.name}.`}>
+  <section class="wrap about">
+    <div class="side"><SignatureMark seed="about" size={140} /></div>
+    <div>
+      <p class="eyebrow">About</p>
+      <h1>Hi, I'm {site.name.split(' ')[0]}.</h1>
+      <div class="prose">{paras.map((p) => <p>{p}</p>)}</div>
+      <div class="now"><span class="label">Now</span><p>{site.now}</p></div>
+      <ul class="links">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.links.map((l) => <li><a href={l.url} target="_blank" rel="me noopener">{l.label} ↗</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .about { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; padding-top: clamp(2.5rem, 7vw, 5rem); max-width: 980px; }
+  .side { color: var(--accent); padding-top: 2.5rem; }
+  h1 { font-weight: 500; }
+  .now { margin-top: 2.5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2); }
+  .now p { margin: 0.5rem 0 0; font-family: var(--serif); font-size: 1.1rem; }
+  .label { font: 500 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.45rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+  .links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
+  @media (max-width: 720px) { .about { grid-template-columns: 1fr; gap: 0; } .side { padding: 0 0 1rem; } .side :global(svg) { width: 72px; height: 72px; } }
+</style>

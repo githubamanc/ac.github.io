@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import cv from '../data/cv.json';
+---
+<Base title="CV" description={`Curriculum vitae of ${site.name}.`}>
+  <section class="wrap cv">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Curriculum Vitae</p>
+        <h1>{site.name}</h1>
+        <p class="role">{site.role}{site.location && ` · ${site.location}`}</p>
+        <p class="contact print-only">{site.email} · {Astro.site?.host}{site.links.map((l) => <> · {l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</>)}</p>
+      </div>
+      <div class="actions no-print">
+        <button class="btn primary" id="print">Download PDF</button>
+        <a class="btn" href={`mailto:${site.email}`}>Contact</a>
+      </div>
+    </header>
+
+    <p class="summary">{cv.summary}</p>
+
+    <div class="cols">
+      <div class="main">
+        <h2>Experience</h2>
+        <ol class="timeline">
+          {cv.experience.map((e) => (
+            <li>
+              <div class="when">{e.start}{e.end !== e.start && <>–{e.end}</>}</div>
+              <div class="what">
+                <h3>{e.role} <span class="org">· {e.org}</span></h3>
+                {e.location && <p class="loc">{e.location}</p>}
+                <ul>{e.points.map((pt) => <li>{pt}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <h2>Education</h2>
+        <ol class="timeline">
+          {cv.education.map((e) => (
+            <li>
+              <div class="when">{e.start}–{e.end}</div>
+              <div class="what"><h3>{e.degree} <span class="org">· {e.school}</span></h3>{e.note && <p class="note">{e.note}</p>}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <aside class="side">
+        <h2>Skills</h2>
+        {cv.skills.map((s) => (
+          <div class="skill"><p class="eyebrow">{s.group}</p><div class="chips">{s.items.map((i) => <span class="tag">{i}</span>)}</div></div>
+        ))}
+        {cv.awards.length > 0 && <>
+          <h2>Awards</h2>
+          <ul class="awards">{cv.awards.map((a) => <li><strong>{a.title}</strong><span>{a.org} · {a.year}</span></li>)}</ul>
+        </>}
+      </aside>
+    </div>
+  </section>
+</Base>
+<script>
+  const go = () => window.print();
+  document.getElementById('print')?.addEventListener('click', go);
+  if (new URLSearchParams(location.search).has('print')) setTimeout(go, 400);
+</script>
+<style>
+  .cv { padding-top: clamp(2.5rem, 7vw, 5rem); max-width: 1000px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; padding-bottom: 1.5rem; border-bottom: 1px solid var(--ink); }
+  h1 { margin: 0.4rem 0 0.3rem; font-weight: 500; }
+  .role { margin: 0; color: var(--ink-2); }
+  .actions { display: flex; gap: 0.5rem; }
+  .summary { font-family: var(--serif); font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); max-width: 52ch; margin: 2rem 0 1rem; }
+  .cols { display: grid; grid-template-columns: 1fr 280px; gap: 3.5rem; }
+  h2 { font-family: var(--mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 1rem; }
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 6.6rem; top: 0.5rem; bottom: 0.5rem; width: 1px; background: var(--rule); }
+  .timeline > li { display: grid; grid-template-columns: 6rem 1fr; gap: 1.6rem; padding-bottom: 1.8rem; position: relative; }
+  .timeline > li::before { content: ''; position: absolute; left: calc(6.6rem - 4px); top: 0.45rem; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--accent); transition: background .2s; }
+  .timeline > li:hover::before { background: var(--accent); }
+  .when { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); padding-top: 0.2rem; }
+  h3 { margin: 0; font-size: 1.15rem; font-weight: 580; }
+  .org { font-weight: 400; color: var(--ink-2); }
+  .loc, .note { margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--muted); }
+  .what ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: var(--ink-2); font-size: 0.95rem; }
+  .what li + li { margin-top: 0.3rem; }
+  .skill { margin-bottom: 1.2rem; }
+  .skill .eyebrow { margin: 0 0 0.45rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .awards { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; font-size: 0.92rem; }
+  .awards li { display: flex; flex-direction: column; }
+  .awards span { color: var(--muted); font-size: 0.85rem; }
+  .print-only { display: none; }
+  @media (max-width: 760px) {
+    .cols { grid-template-columns: 1fr; gap: 0; }
+    .timeline::before, .timeline > li::before { display: none; }
+    .timeline > li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(body::before), .no-print { display: none !important; }
+    :global(:root) { --paper: #fff; --paper-2: #fff; --ink: #111; --ink-2: #333; --muted: #666; --rule: #ddd; --accent: #b23a26; }
+    :global(body) { font-size: 10pt; background: #fff; }
+    .cv { padding: 0; max-width: none; width: 100%; }
+    .print-only { display: block; margin: 0.2rem 0 0; font-size: 9pt; color: #555; }
+    .summary { font-size: 11pt; margin: 0.8rem 0 0; }
+    h1 { font-size: 22pt; }
+    h2 { margin: 1.2rem 0 0.6rem; }
+    .cols { grid-template-columns: 1fr 190px; gap: 1.8rem; }
+    .timeline > li { padding-bottom: 0.9rem; break-inside: avoid; }
+    .what ul { font-size: 9.5pt; }
+  }
+  @page { margin: 14mm 14mm; }
+</style>
